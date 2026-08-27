@@ -1,7 +1,6 @@
 package org.quarkus.metaprogramming;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonUnwrapped;
 
 public class Person {
       private String firstName;
@@ -11,10 +10,9 @@ public class Person {
  
       private int age;
 
-      @JsonUnwrapped
       private Address address;
 
-      public int id = 0;
+      private Car car;
 
       public Person() {
       }
@@ -38,12 +36,12 @@ public class Person {
         return address;
     }
 
-    public int getAge() {
-        return age;
+    public Car getCar() {
+        return car;
     }
 
-    public int getId() {
-        return id;
+    public int getAge() {
+        return age;
     }
 
     public void setFirstName(String firstName) {
@@ -58,11 +56,11 @@ public class Person {
         this.address = address;
     }
 
-    public void setAge(int age) {
-        this.age = age;
+    public void setCar(Car car) {
+        this.car = car;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setAge(int age) {
+        this.age = age;
     }
 }

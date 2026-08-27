@@ -1,0 +1,76 @@
+----- Install ap-loader -----
+[jbang] A script with name 'ap-loader' already exists, use '--force' to install anyway.
+----- Benchmarking endpoint POST /v1/echo-person
+----- Starting Quarkus pinned to CPUs 0,1 with taskset
+__  ____  __  _____   ___  __ ____  ______
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/
+2026-08-27 15:56:05,242 INFO  [io.quarkus.scheduler.runtime.SimpleScheduler] (main) No scheduled business methods found - Simple scheduler will not be started
+2026-08-27 15:56:05,394 INFO  [io.quarkus] (main) quarkus-metaprogramming-advantage 1.0-SNAPSHOT on JVM (powered by Quarkus 3.39.1) started in 1.086s. Listening on: http://0.0.0.0:8080
+2026-08-27 15:56:05,395 INFO  [io.quarkus] (main) Profile prod activated.
+2026-08-27 15:56:05,395 INFO  [io.quarkus] (main) Installed features: [cdi, rest, rest-jackson, scheduler, smallrye-context-propagation, vertx]
+----- Verifying CPU affinity for pid 1337011
+pid 1337011's current affinity list: 0,1
+----- Quarkus running at pid 1337011 pinned to CPUs 0,1
+----- Start all-out test and profiling
+----- Waiting 16 seconds before profiling for 20 seconds
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by io.netty.util.internal.PlatformDependent0$2 (file:/home/mario/.m2/repository/io/netty/netty-common/4.1.125.Final/netty-common-4.1.125.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$2
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+Loaded benchmark template person-benchmark with these parameters (with defaults):
+NAME                 DEFAULT  CURRENT (CONTEXT)
+REQUEST_TIMEOUT      1m       (not set)
+THREADS              2        (not set)
+LOAD_MAX_DURATION    2m       (not set)
+LOAD_DURATION        40s      (not set)
+WARMUP_DURATION      16s      (not set)
+CONNECTIONS          10       (not set)
+WARMUP_MAX_DURATION  1m       (not set)
+Uploading...
+... done.
+Started run 0013
+Monitoring run 0013, benchmark person-benchmark
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (file:/home/mario/.m2/repository/io/netty/netty-common/4.1.125.Final/netty-common-4.1.125.Final.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Started:    2026/08/27 15:56:09.580
+----- Starting async-profiler on quarkus application (1337011)
+----- Showing stats for 16 seconds
+Linux 7.0.0-30-generic (mario-ThinkPad-P1-Gen-5) 	08/27/2026 	_x86_64_	(20 CPU)
+
+03:56:22 PM   UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+03:56:23 PM  1000   1337011  138.00   62.00    0.00    0.00  200.00     0  java
+03:56:24 PM  1000   1337011  148.00   50.00    0.00    0.00  198.00     0  java
+03:56:25 PM  1000   1337011  151.00   48.00    0.00    0.00  199.00     0  java
+03:56:26 PM  1000   1337011  149.00   48.00    0.00    0.00  197.00     0  java
+03:56:27 PM  1000   1337011  145.00   49.00    0.00    0.00  194.00     0  java
+03:56:28 PM  1000   1337011  143.00   50.00    0.00    0.00  193.00     0  java
+03:56:29 PM  1000   1337011  150.00   51.00    0.00    0.00  201.00     0  java
+03:56:30 PM  1000   1337011  153.00   46.00    0.00    0.00  199.00     0  java
+03:56:31 PM  1000   1337011  141.00   50.00    0.00    0.00  191.00     0  java
+03:56:32 PM  1000   1337011  145.00   53.00    0.00    0.00  198.00     0  java
+03:56:33 PM  1000   1337011  153.00   46.00    0.00    0.00  199.00     0  java
+03:56:34 PM  1000   1337011  154.00   45.00    0.00    0.00  199.00     0  java
+03:56:35 PM  1000   1337011  143.00   51.00    0.00    0.00  194.00     0  java
+03:56:36 PM  1000   1337011  153.00   43.00    0.00    0.00  196.00     0  java
+03:56:37 PM  1000   1337011  154.00   45.00    0.00    0.00  199.00     0  java
+----- Stopped stats, waiting load to complete
+
+Profiling for 20 seconds
+Done
+Terminated: 2026/08/27 15:57:05.601
+Run statistics persisted in the local filesystem
+Total stats from run 0013
+PHASE     METRIC      THROUGHPUT    REQUESTS  MEAN       STD_DEV   MAX      p50        p90        p99        p99.9      p99.99   TIMEOUTS  ERRORS  BLOCKED
+                      2xx           3xx       4xx        5xx       CACHE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+loadTest  echoPerson  76.27k req/s   3051396  128.66 μs  97.82 μs  9.37 ms  101.89 μs  203.78 μs  225.28 μs  987.14 μs  4.06 ms         0       0     0 ns
+                           3051396         0          0         0        0
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Skipping report generation, consider providing --output to generate it.
+----- Profiling and workload completed: killing server
+cleaning up quarkus process
