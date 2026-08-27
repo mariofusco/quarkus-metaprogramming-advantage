@@ -1,0 +1,81 @@
+----- Install ap-loader -----
+[jbang] A script with name 'ap-loader' already exists, use '--force' to install anyway.
+----- Benchmarking endpoint POST /v1/echo-person
+----- Setting kernel params Linux Perf usage
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+----- Starting Quarkus pinned to CPUs 0,1 with taskset
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2026-08-27 11:45:23,075 INFO  [io.quarkus.scheduler.runtime.SimpleScheduler] (main) No scheduled business methods found - Simple scheduler will not be started
+2026-08-27 11:45:23,156 INFO  [io.quarkus] (main) quarkus-metaprogramming-advantage 1.0-SNAPSHOT on JVM (powered by Quarkus 3.39.1) started in 0.604s. Listening on: http://0.0.0.0:8080
+2026-08-27 11:45:23,157 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-08-27 11:45:23,157 INFO  [io.quarkus] (main) Installed features: [cdi, rest, rest-jackson, scheduler, smallrye-context-propagation, vertx]
+----- Verifying CPU affinity for pid 616449
+pid 616449's current affinity list: 0,1
+----- Quarkus running at pid 616449 pinned to CPUs 0,1
+----- Start all-out test and profiling
+----- Waiting 8 seconds before profiling for 10 seconds
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by io.netty.util.internal.PlatformDependent0$2 (file:/home/mario/.m2/repository/io/netty/netty-common/4.1.125.Final/netty-common-4.1.125.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$2
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+Loaded benchmark template person-benchmark with these parameters (with defaults): 
+[1mNAME                 DEFAULT  CURRENT (CONTEXT)[0m
+REQUEST_TIMEOUT      1m       (not set)        
+THREADS              2        (not set)        
+LOAD_MAX_DURATION    2m       (not set)        
+LOAD_DURATION        40s      (not set)        
+WARMUP_DURATION      16s      (not set)        
+CONNECTIONS          10       (not set)        
+WARMUP_MAX_DURATION  1m       (not set)        
+Uploading...
+... done.
+Started run 0003
+Monitoring run 0003, benchmark person-benchmark
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (file:/home/mario/.m2/repository/io/netty/netty-common/4.1.125.Final/netty-common-4.1.125.Final.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Started:    2026/08/27 11:45:26.969
+----- Starting async-profiler on quarkus application (616449)
+----- Showing stats for 8 seconds
+Linux 7.0.0-30-generic (mario-ThinkPad-P1-Gen-5) 	08/27/2026 	_x86_64_	(20 CPU)
+
+11:45:32 AM   UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command
+11:45:33 AM  1000    616449  164.00   36.00    0.00    0.00  200.00     0  java
+11:45:34 AM  1000    616449  126.00   49.00    0.00    0.00  175.00     0  java
+11:45:35 AM  1000    616449   95.00   63.00    0.00    0.00  158.00     0  java
+11:45:36 AM  1000    616449  120.00   80.00    0.00    0.00  200.00     0  java
+11:45:37 AM  1000    616449  124.00   76.00    0.00    0.00  200.00     0  java
+11:45:38 AM  1000    616449  117.00   73.00    0.00    0.00  190.00     0  java
+11:45:39 AM  1000    616449  121.00   77.00    0.00    0.00  198.00     0  java
+----- Stopped stats, waiting load to complete
+
+Profiling for 10 seconds
+Done
+Terminated: 2026/08/27 11:45:54.994
+[0;31m[1mErrors:[0m
+in-vm: 11:45:31.940 | CPU 0 was used for 99% which is more than the threshold of 80%
+in-vm: 11:45:31.941 | CPU 1 was used for 98% which is more than the threshold of 80%
+in-vm: 11:45:41.943 | CPU 0 was used for 100% which is more than the threshold of 80%
+in-vm: 11:45:41.943 | CPU 1 was used for 100% which is more than the threshold of 80%
+in-vm: 11:45:51.945 | CPU 0 was used for 100% which is more than the threshold of 80%
+in-vm: 11:45:51.945 | CPU 1 was used for 100% which is more than the threshold of 80%
+Run statistics persisted in the local filesystem
+[2KTotal stats from run 0003
+[1mPHASE     METRIC      THROUGHPUT     REQUESTS  MEAN      STD_DEV   MAX      p50       p90        p99        p99.9      p99.99   TIMEOUTS  ERRORS  BLOCKED[0m
+[1m                      2xx            3xx       4xx       5xx       CACHE    [0m
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+loadTest  echoPerson  127.11k req/s   2543917  76.91 μs  63.58 μs  5.64 ms  61.18 μs  120.32 μs  136.19 μs  843.78 μs  2.95 ms         0       0     0 ns[0m
+                            2543917         0         0         0        0  [0m
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Skipping report generation, consider providing --output to generate it.
+----- Profiling and workload completed: killing server
+cleaning up quarkus process
+2026-08-27 11:45:57,133 INFO  [io.quarkus] (main) quarkus-metaprogramming-advantage stopped in 0.032s

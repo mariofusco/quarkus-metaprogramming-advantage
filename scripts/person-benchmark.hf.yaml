@@ -1,0 +1,66 @@
+name: person-benchmark
+threads: !param THREADS 2
+http:
+  - host: localhost
+    port: 8080
+    sharedConnections: !param CONNECTIONS 10
+    allowHttp2: false
+    useHttpCache: false
+ergonomics:
+  repeatCookies: false
+  userAgentFromSession: false
+
+phases:
+  - warmup:
+      always:
+        users: !param CONNECTIONS 10
+        duration: !param WARMUP_DURATION 16s
+        maxDuration: !param WARMUP_MAX_DURATION 1m
+        isWarmup: true
+        scenario:
+          maxRequests: 1
+          maxSequences: 1
+          orderedSequences:
+            - echoPerson:
+                - httpRequest:
+                    POST: /v1/echo-person
+                    timeout: !param REQUEST_TIMEOUT 1m
+                    headers:
+                      content-type: application/json
+                      accept: application/json
+                    body: |
+                      {"firstName":"Mario","familyName":"Fusco","age":52,"street":"Gorgonzola","street":"Via Mattei 73"}
+
+  - logStart:
+      atOnce:
+        users: 1
+        startAfterStrict: warmup
+        scenario:
+          maxRequests: 1
+          maxSequences: 1
+          orderedSequences:
+            - log:
+                - timestamp:
+                    toVar: now
+                    pattern: "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+                - log: "loadTest started at ${now}"
+
+  - loadTest:
+      always:
+        users: !param CONNECTIONS 10
+        duration: !param LOAD_DURATION 40s
+        maxDuration: !param LOAD_MAX_DURATION 2m
+        startAfterStrict: logStart
+        scenario:
+          maxRequests: 1
+          maxSequences: 1
+          orderedSequences:
+            - echoPerson:
+                - httpRequest:
+                    POST: /v1/echo-person
+                    timeout: !param REQUEST_TIMEOUT 1m
+                    headers:
+                      content-type: application/json
+                      accept: application/json
+                    body: |
+                      {"firstName":"Mario","familyName":"Fusco","age":52,"street":"Gorgonzola","street":"Via Mattei 73"}
