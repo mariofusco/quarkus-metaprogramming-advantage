@@ -23,7 +23,7 @@ phases:
           orderedSequences:
             - echoPerson:
                 - httpRequest:
-                    POST: /v1/echo-person
+                    POST: /persons/echo
                     timeout: !param REQUEST_TIMEOUT 1m
                     headers:
                       content-type: application/json
@@ -57,7 +57,7 @@ phases:
           orderedSequences:
             - echoPerson:
                 - httpRequest:
-                    POST: /v1/echo-person
+                    POST: /persons/echo
                     timeout: !param REQUEST_TIMEOUT 1m
                     headers:
                       content-type: application/json
