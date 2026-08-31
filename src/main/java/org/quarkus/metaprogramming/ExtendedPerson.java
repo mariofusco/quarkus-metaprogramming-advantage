@@ -17,11 +17,12 @@ public class ExtendedPerson {
       public ExtendedPerson() {
       }
  
-      public ExtendedPerson(String firstName, String lastName, int age, Address address) {
+      public ExtendedPerson(String firstName, String lastName, int age, Address address, Car car) {
           this.firstName = firstName;
           this.lastName = lastName;
           this.age = age;
           this.address = address;
+          this.car = car;
       }
 
     public String getFirstName() {

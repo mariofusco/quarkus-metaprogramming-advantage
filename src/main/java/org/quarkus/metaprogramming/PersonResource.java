@@ -16,8 +16,14 @@ import java.util.List;
 @RequestScoped
 public class PersonResource {
 
-    private static final Person DEFAULT_PERSON = new Person("John", 30);
+    private static final Person DEFAULT_PERSON = new Person("John", "Doe", 30, 1.75);
     private static final List<Person> DEFAULT_PERSONS = Collections.nCopies(20, DEFAULT_PERSON);
+
+    private static final ExtendedPerson EXTENDED_DEFAULT_PERSON =
+            new ExtendedPerson("John", "Doe", 30,
+                    new Address("Gotham", "123 Main St"),
+                    new Car("Toyota", "Camry"));
+    private static final List<ExtendedPerson> EXTENDED_DEFAULT_PERSONS = Collections.nCopies(20, EXTENDED_DEFAULT_PERSON);
 
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
@@ -42,5 +48,21 @@ public class PersonResource {
     @Path("/get-all")
     public List<Person> getAll() {
         return DEFAULT_PERSONS;
+    }
+
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    @NonBlocking
+    @Path("/get-extended")
+    public ExtendedPerson getExtended() {
+        return EXTENDED_DEFAULT_PERSON;
+    }
+
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    @NonBlocking
+    @Path("/get-all-extended")
+    public List<ExtendedPerson> getAllExtended() {
+        return EXTENDED_DEFAULT_PERSONS;
     }
 }

@@ -1,0 +1,71 @@
+Accessors
+
+- Simple (persons/get-all)
+
+ Done
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    79.73μs   76.72μs  11.67ms   99.31%
+    Req/Sec   119239.95  19321.51  129386.00     97.56
+  4888838 requests in 40.008s,   6.18GB read
+Requests/sec: 122196.51
+
+
+- Extended (persons/get-all-extended)
+
+Done
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   114.25μs   94.30μs   8.52ms   97.74%
+    Req/Sec   86176.85   9227.53  93539.00     90.00
+  3447074 requests in 40.009s,   9.53GB read
+Requests/sec: 86157.46
+Transfer/sec: 243.79MB
+
+
+Jackson
+
+- Simple (persons/get-all)
+
+Done
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    85.52μs   80.21μs  11.93ms   99.32%
+    Req/Sec   111143.93  17908.54  120990.00     97.56
+  4556901 requests in 40.011s,   5.76GB read
+Requests/sec: 113891.20
+Transfer/sec: 147.50MB
+
+
+- Extended (persons/get-all-extended)
+
+Done
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   103.79μs   90.50μs  10.03ms   97.76%
+    Req/Sec   91960.32  17932.82  104881.00     87.80
+  3770373 requests in 40.009s,  10.42GB read
+Requests/sec: 94238.12
+Transfer/sec: 266.65MB
+
+
+Serializers
+
+- Simple (persons/get-all)
+
+Done
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    85.79μs   81.93μs  13.63ms   97.81%
+    Req/Sec   111392.73  21383.35  124692.00     87.80
+  4567102 requests in 40.013s,   5.78GB read
+Requests/sec: 114140.45
+Transfer/sec: 147.82MB
+
+
+- Extended (persons/get-all-extended)
+
+Done
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   105.80μs   87.08μs  13.96ms   99.20%
+    Req/Sec   90596.68  14619.99  97964.00     97.56
+  3714464 requests in 40.009s,  10.26GB read
+Requests/sec: 92840.71
+Transfer/sec: 262.70MB
+
+
