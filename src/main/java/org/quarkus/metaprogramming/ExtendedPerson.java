@@ -1,11 +1,8 @@
 package org.quarkus.metaprogramming;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 public class ExtendedPerson {
       private String firstName;
  
-      @JsonProperty("familyName")
       private String lastName;
  
       private int age;

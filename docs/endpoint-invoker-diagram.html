@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quarkus EndpointInvoker Generation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #0d0d0d;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 24px;
+  }
+
+  .slide {
+    width: 1280px;
+    max-width: 100%;
+    background: #1a1a19;
+    border-radius: 16px;
+    padding: 48px 56px 40px;
+    border: 1px solid #2c2c2a;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #898781;
+    margin-bottom: 36px;
+  }
+
+  .phases {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+
+  .phase {
+    background: #222220;
+    border-radius: 12px;
+    padding: 24px 28px 20px;
+    border: 1px solid #2c2c2a;
+    position: relative;
+  }
+
+  .phase-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .phase-build .phase-label {
+    background: rgba(57, 135, 229, 0.15);
+    color: #3987e5;
+  }
+
+  .phase-runtime .phase-label {
+    background: rgba(25, 158, 112, 0.15);
+    color: #199e70;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .step:last-child { margin-bottom: 0; }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .phase-build .step-num {
+    background: rgba(57, 135, 229, 0.2);
+    color: #3987e5;
+  }
+
+  .phase-runtime .step-num {
+    background: rgba(25, 158, 112, 0.2);
+    color: #199e70;
+  }
+
+  .step-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+
+  .step-desc {
+    font-size: 12.5px;
+    color: #898781;
+    line-height: 1.45;
+  }
+
+  .step-connector {
+    position: absolute;
+    left: 11px;
+    top: 26px;
+    width: 2px;
+    bottom: -14px;
+    background: #2c2c2a;
+  }
+
+  .step:last-child .step-connector { display: none; }
+
+  .code-box {
+    background: #1a1a19;
+    border: 1px solid #2c2c2a;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 11.5px;
+    line-height: 1.55;
+    overflow-x: auto;
+    color: #c3c2b7;
+  }
+
+  .code-box .kw { color: #9085e9; }
+  .code-box .type { color: #3987e5; }
+  .code-box .str { color: #199e70; }
+  .code-box .comment { color: #5a5955; }
+  .code-box .method { color: #d95926; }
+  .code-box .cast { color: #c98500; }
+
+  .big-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 90px;
+  }
+
+  .big-arrow svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .generated-class {
+    margin-top: 24px;
+    background: #222220;
+    border-radius: 12px;
+    padding: 20px 28px;
+    border: 1px solid #2c2c2a;
+    position: relative;
+  }
+
+  .generated-class .phase-label {
+    background: rgba(197, 133, 0, 0.15);
+    color: #c98500;
+  }
+
+  .generated-class-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .gen-col-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #898781;
+    margin-bottom: 8px;
+  }
+
+  .name-breakdown {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 11px;
+    flex-wrap: wrap;
+    line-height: 2;
+  }
+
+  .name-part {
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .name-part.np-class { background: rgba(57, 135, 229, 0.15); color: #3987e5; }
+  .name-part.np-marker { background: rgba(144, 133, 233, 0.15); color: #9085e9; }
+  .name-part.np-method { background: rgba(217, 89, 38, 0.15); color: #d95926; }
+  .name-part.np-hash { background: rgba(201, 133, 0, 0.15); color: #c98500; }
+  .name-sep { color: #5a5955; font-family: "JetBrains Mono", monospace; font-size: 11px; }
+
+  .comparison {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .compare-box {
+    background: #222220;
+    border-radius: 12px;
+    padding: 18px 22px;
+    border: 1px solid #2c2c2a;
+  }
+
+  .compare-box.bad {
+    border-color: rgba(208, 59, 59, 0.3);
+  }
+
+  .compare-box.good {
+    border-color: rgba(25, 158, 112, 0.3);
+  }
+
+  .compare-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .compare-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .bad .compare-icon { background: rgba(208, 59, 59, 0.2); color: #e66767; }
+  .good .compare-icon { background: rgba(25, 158, 112, 0.2); color: #199e70; }
+
+  .compare-title {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .bad .compare-title { color: #e66767; }
+  .good .compare-title { color: #199e70; }
+
+  .compare-body {
+    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #898781;
+  }
+
+  .compare-body .hl { color: #c3c2b7; }
+
+  .compare-traits {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .trait {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .bad .trait { background: rgba(208, 59, 59, 0.1); color: #e66767; }
+  .good .trait { background: rgba(25, 158, 112, 0.1); color: #199e70; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+  <h1>How Quarkus Generates EndpointInvoker Classes</h1>
+  <p class="subtitle">Replacing reflection with direct virtual dispatch at build time</p>
+
+  <div class="phases">
+
+    <!-- BUILD TIME -->
+    <div class="phase phase-build">
+      <span class="phase-label">Build Time</span>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">ResteasyReactiveProcessor</div>
+          <div class="step-desc">@BuildStep scans JAX-RS resource classes, creates a ServerEndpointIndexer with a QuarkusInvokerFactory wired in.</div>
+        </div>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">ServerEndpointIndexer</div>
+          <div class="step-desc">For each REST method, calls handleAdditionalMethodProcessing() which delegates to the EndpointInvokerFactory.</div>
+        </div>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">QuarkusInvokerFactory.create()</div>
+          <div class="step-desc">Computes a unique class name from endpoint signature (HTTP method + path + media types), SHA-1 hashed for uniqueness.</div>
+        </div>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Gizmo 2 Bytecode Generation</div>
+          <div class="step-desc">Generates a class implementing EndpointInvoker with an invoke() method that directly calls the resource method via invokeVirtual / invokeInterface.</div>
+          <div class="code-box">
+g.<span class="method">class_</span>(baseName, cc -> {<br>
+&nbsp;&nbsp;cc.<span class="method">implements_</span>(<span class="type">EndpointInvoker</span>.<span class="kw">class</span>);<br>
+&nbsp;&nbsp;cc.<span class="method">method</span>(<span class="str">"invoke"</span>, mc -> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// cast + direct call</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;res = bc.<span class="method">invokeVirtual</span>(methodDesc, resource, args);<br>
+&nbsp;&nbsp;});<br>
+});
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARROW -->
+    <div class="big-arrow">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M8 20H28" stroke="#898781" stroke-width="2" stroke-linecap="round"/>
+        <path d="M22 14L28 20L22 26" stroke="#898781" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- RUNTIME -->
+    <div class="phase phase-runtime">
+      <span class="phase-label">Runtime</span>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">HTTP Request Arrives</div>
+          <div class="step-desc">Quarkus routes the request to the matching REST endpoint handler chain.</div>
+        </div>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">InvocationHandler.handle()</div>
+          <div class="step-desc">The handler holds a reference to the generated EndpointInvoker instance for this specific endpoint.</div>
+        </div>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">EndpointInvoker.invoke()</div>
+          <div class="step-desc">Direct virtual dispatch. No reflection, no Method.invoke(), no access checks. The JIT can inline this trivially.</div>
+          <div class="code-box">
+invoker.<span class="method">invoke</span>(<br>
+&nbsp;&nbsp;requestContext.<span class="method">getEndpointInstance</span>(),<br>
+&nbsp;&nbsp;requestContext.<span class="method">getParameters</span>()<br>
+);
+          </div>
+        </div>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Direct Method Call</div>
+          <div class="step-desc">The generated bytecode casts and calls the actual method, identical to hand-written code.</div>
+          <div class="code-box">
+<span class="kw">return</span> ((<span class="cast">PersonResource</span>) var1).<span class="method">get</span>();
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GENERATED CLASS NAME BREAKDOWN -->
+  <div class="generated-class">
+    <span class="phase-label">Generated Class Anatomy</span>
+    <div class="generated-class-grid">
+      <div>
+        <div class="gen-col-label">Class Name Structure</div>
+        <div class="name-breakdown">
+          <span class="name-part np-class">PersonResource</span><span class="name-sep">$</span><span class="name-part np-marker">quarkusrestinvoker</span><span class="name-sep">$</span><span class="name-part np-method">get</span><span class="name-sep">_</span><span class="name-part np-hash">f2ea54725c458b...</span>
+        </div>
+      </div>
+      <div>
+        <div class="gen-col-label">Hash Input (SHA-1)</div>
+        <div class="code-box" style="margin-top: 0;">
+info.<span class="method">toString</span>() + <span class="str">"GET"</span> + <span class="str">"/person"</span><br>
+&nbsp;&nbsp;+ <span class="method">consumes</span> + <span class="method">produces</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div class="comparison">
+    <div class="compare-box bad">
+      <div class="compare-header">
+        <div class="compare-icon">&#x2717;</div>
+        <div class="compare-title">Traditional: Reflection</div>
+      </div>
+      <div class="compare-body">
+        <span class="hl">Method</span> m = clazz.getMethod(<span class="hl">"get"</span>);<br>
+        m.setAccessible(<span class="hl">true</span>);<br>
+        <span class="hl">Object</span> result = m.invoke(instance, args);
+      </div>
+      <div class="compare-traits">
+        <span class="trait">Access checks</span>
+        <span class="trait">Boxing overhead</span>
+        <span class="trait">No inlining</span>
+        <span class="trait">GraalVM issues</span>
+      </div>
+    </div>
+    <div class="compare-box good">
+      <div class="compare-header">
+        <div class="compare-icon">&#x2713;</div>
+        <div class="compare-title">Quarkus: Generated Invoker</div>
+      </div>
+      <div class="compare-body">
+        <span class="hl">return</span> ((<span class="hl">PersonResource</span>) var1).get();
+      </div>
+      <div class="compare-traits">
+        <span class="trait">Direct call</span>
+        <span class="trait">JIT inlinable</span>
+        <span class="trait">Native-ready</span>
+        <span class="trait">Zero overhead</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

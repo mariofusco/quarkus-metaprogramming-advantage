@@ -29,7 +29,7 @@ phases:
                       content-type: application/json
                       accept: application/json
                     body: |
-                      {"firstName":"Mario","familyName":"Fusco","age":52,"address":{"city":"Gorgonzola","street":"Via Mattei 73"},"car":{"brand":"Porsche","model":"Macan"}}
+                      {"firstName":"Mario","lastName":"Fusco","age":52,"address":{"city":"Gorgonzola","street":"Via Mattei 73"},"car":{"brand":"Porsche","model":"Macan"}}
 
   - logStart:
       atOnce:
@@ -63,4 +63,4 @@ phases:
                       content-type: application/json
                       accept: application/json
                     body: |
-                      {"firstName":"Mario","familyName":"Fusco","age":52,"address":{"city":"Gorgonzola","street":"Via Mattei 73"},"car":{"brand":"Porsche","model":"Macan"}}
+                      {"firstName":"Mario","lastName":"Fusco","age":52,"address":{"city":"Gorgonzola","street":"Via Mattei 73"},"car":{"brand":"Porsche","model":"Macan"}}
